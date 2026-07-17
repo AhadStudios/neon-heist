@@ -88,8 +88,15 @@ export default function MobileJoystick({ gameRef, enabled }) {
         };
       }
 
+      function movementBlocked() {
+        if (!enabled) return true;
+        var game = gameRef.current;
+        if (game && game.state === "DEATH_TAUNT") return true;
+        return false;
+      }
+
       function onPointerDown(e) {
-        if (!enabled) return;
+        if (movementBlocked()) return;
         if (e.pointerType === "mouse" && e.button !== 0) return;
         if (isInteractiveTarget(e.target)) return;
         if (!inMovementZone(e.clientX, e.clientY)) return;

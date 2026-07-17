@@ -764,6 +764,287 @@ body {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+/* ---------- Death taunt overlay ---------- */
+.death-overlay {
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 3vw, 32px);
+  background: rgba(16, 16, 16, 0.58);
+}
+
+.death-overlay:not(.active) {
+  display: none;
+}
+
+.death-overlay.active {
+  display: grid;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  animation: deathOverlayFade 180ms ease forwards;
+}
+
+.death-overlay.active > .death-card {
+  animation: deathCardEnter 320ms var(--ease-pop) forwards;
+}
+
+.death-overlay.active > .death-card .death-card__taunt {
+  animation: deathTauntEnter 320ms var(--ease-pop) 80ms backwards;
+}
+
+.death-card {
+  width: min(620px, 100%);
+  padding: clamp(20px, 4vw, 34px);
+  border: 4px solid var(--ink);
+  border-radius: 32px;
+  background: var(--paper);
+  box-shadow: 10px 10px 0 var(--ink);
+  overflow: hidden;
+  text-align: left;
+  --death-color: #ffbf69;
+}
+
+.death-card[data-cause="GUARD"] { --death-color: #ffbf69; }
+.death-card[data-cause="CAMERA"] { --death-color: #61c9e8; }
+.death-card[data-cause="LASER"] { --death-color: #ff716c; }
+.death-card[data-cause="BULLET"] { --death-color: #f3a6df; }
+.death-card[data-cause="TURRET"] { --death-color: #c8f27c; }
+.death-card[data-cause="DRONE"] { --death-color: #a889e8; }
+.death-card[data-cause="HACKING"] { --death-color: #a889e8; }
+.death-card[data-cause="TIMEOUT"] { --death-color: #ff716c; }
+.death-card[data-cause="LOCKDOWN"] { --death-color: #ff716c; }
+.death-card.death-card--run-end { --death-color: #ff716c; }
+.death-card.death-card--rage { --death-color: #ff4d4d; }
+
+.death-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.death-card__cause {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 6px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--death-color);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.death-card__mode {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 5px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.death-card__context {
+  margin: 18px 0 0;
+  font-size: clamp(15px, 2vw, 20px);
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.death-card__taunt {
+  margin: 10px 0 20px;
+  max-width: 100%;
+  font-size: clamp(38px, 6vw, 72px);
+  font-weight: 950;
+  line-height: 0.88;
+  letter-spacing: -0.065em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.death-card__taunt.is-long {
+  font-size: clamp(30px, 5vw, 54px);
+  line-height: 0.94;
+}
+
+.death-card__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.death-stat {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.death-stat span {
+  display: block;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.death-stat strong {
+  display: block;
+  margin-top: 5px;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.death-card__hint {
+  margin: 16px 0 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  text-align: center;
+}
+
+.death-card__continue {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 14px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: var(--death-color);
+  box-shadow: 5px 5px 0 var(--ink);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.death-card__continue:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.death-card__continue:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.death-card__continue:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@keyframes deathOverlayFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes deathCardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) rotate(-1deg) scale(0.96);
+  }
+  70% {
+    transform: translateY(-2px) rotate(0.4deg) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes deathTauntEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .death-overlay.active,
+  .death-overlay.active > .death-card,
+  .death-overlay.active > .death-card .death-card__taunt {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .death-overlay {
+    padding:
+      max(14px, env(safe-area-inset-top))
+      max(12px, env(safe-area-inset-right))
+      max(14px, env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
+  }
+
+  .death-card {
+    padding: 20px 16px;
+    border-radius: 24px;
+    box-shadow: 7px 7px 0 var(--ink);
+  }
+
+  .death-card__taunt {
+    font-size: clamp(34px, 11vw, 52px);
+  }
+
+  .death-card__stats {
+    gap: 7px;
+  }
+
+  .death-stat {
+    padding: 8px 7px;
+  }
+
+  .death-stat strong {
+    font-size: 15px;
+  }
+}
+
+@media (max-height: 680px) {
+  .death-card {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .death-card__taunt {
+    margin-bottom: 12px;
+    font-size: clamp(30px, 9vw, 44px);
+  }
+
+  .death-card__continue {
+    min-height: 46px;
+    margin-top: 10px;
+  }
+}
+
 /* ---------- Studio intro (AhadStudios) ---------- */
 .studio-intro {
   position: fixed;
@@ -3117,70 +3398,6 @@ body.is-menu-revealing .top-nav.is-entering {
     border: 3px solid var(--ink);
     background: rgba(247, 243, 234, 0.82);
     box-shadow: 2px 2px 0 var(--ink);
-  }
-
-  .death-taunt-screen {
-    z-index: 60;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-
-  .death-taunt-screen.active {
-    display: flex;
-  }
-
-  .death-taunt-card {
-    max-width: min(92vw, 420px);
-    padding: 1rem 1.1rem;
-    text-align: center;
-    animation: deathTauntShake 420ms var(--ease-pop);
-  }
-
-  .death-taunt-card[data-cause="GUARD"] { background: var(--pink-light); }
-  .death-taunt-card[data-cause="CAMERA"] { background: var(--orange); }
-  .death-taunt-card[data-cause="LASER"] { background: #ffd0ce; }
-  .death-taunt-card[data-cause="BULLET"] { background: var(--cyan); }
-  .death-taunt-card[data-cause="TIMEOUT"] { background: var(--yellow); }
-  .death-taunt-card[data-cause="LOCKDOWN"] { background: var(--red); }
-
-  .death-taunt-title {
-    font-size: clamp(1.2rem, 5vw, 1.6rem);
-    margin: 0.35rem 0;
-  }
-
-  .death-taunt-message {
-    font-size: clamp(0.95rem, 4vw, 1.15rem);
-    font-weight: 800;
-    margin: 0.5rem 0 0.75rem;
-  }
-
-  .death-taunt-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 0.72rem;
-    font-weight: 800;
-    opacity: 0.85;
-    margin-bottom: 0.5rem;
-  }
-
-  .death-taunt-countdown {
-    font-size: 0.78rem;
-    font-weight: 900;
-    margin-bottom: 0.65rem;
-  }
-
-  .death-taunt-skip {
-    width: 100%;
-  }
-
-  @keyframes deathTauntShake {
-    0%, 100% { transform: translate(0, 0); }
-    20% { transform: translate(-4px, 2px); }
-    40% { transform: translate(4px, -2px); }
-    60% { transform: translate(-3px, 1px); }
-    80% { transform: translate(2px, -1px); }
   }
 
   .assist-offer {

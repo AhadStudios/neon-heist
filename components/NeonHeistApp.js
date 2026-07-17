@@ -132,7 +132,8 @@ export default function NeonHeistApp() {
       hacking: "hacking",
       levelComplete: "level-complete",
       gameover: "game-over",
-      victory: "victory"
+      victory: "victory",
+      deathTaunt: "death-taunt"
     };
     setAppScreen(map[name] || name);
   }, []);
@@ -277,11 +278,17 @@ export default function NeonHeistApp() {
               </div>
               <MobileJoystick
                 gameRef={gameRef}
-                enabled={appScreen === "playing" && gameplayPhase === "gameplay-active"}
+                enabled={
+                  appScreen === "playing" &&
+                  gameplayPhase === "gameplay-active"
+                }
               />
               <TouchControls
                 gameRef={gameRef}
-                enabled={appScreen === "playing" || appScreen === "hacking"}
+                enabled={
+                  (appScreen === "playing" || appScreen === "hacking") &&
+                  appScreen !== "death-taunt"
+                }
               />
             </div>
           </div>

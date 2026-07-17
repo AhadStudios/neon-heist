@@ -1,37 +1,68 @@
 "use client";
 
-export default function DeathTauntOverlay({ active }) {
+export default function DeathTauntOverlay() {
+  function stopBackdropDismiss(e) {
+    e.stopPropagation();
+  }
+
   return (
     <div
-      className={"screen death-taunt-screen" + (active ? " active" : "")}
+      className="screen death-overlay death-taunt-screen"
       id="death-taunt-overlay"
       role="dialog"
-      aria-labelledby="death-taunt-title"
+      aria-labelledby="death-taunt-message"
+      aria-describedby="death-taunt-hint"
       aria-modal="true"
+      onPointerDown={stopBackdropDismiss}
     >
-      <div className="death-taunt-card neo-card" id="death-taunt-card" data-cause="GUARD">
-        <span className="neo-badge death-taunt-badge" id="death-taunt-badge">
-          GUARD
-        </span>
-        <h2 className="death-taunt-title panel-heading" id="death-taunt-title">
-          GUARD CAPTURED YOU
-        </h2>
-        <p className="death-taunt-message" id="death-taunt-message">
-          Try harder, gang.
+      <div
+        className="death-card"
+        id="death-taunt-card"
+        data-cause="GUARD"
+        onPointerDown={stopBackdropDismiss}
+      >
+        <div className="death-card__top">
+          <span className="death-card__cause" id="death-taunt-cause">
+            GUARD CAPTURE
+          </span>
+          <span className="death-card__mode" id="death-taunt-mode">
+            STANDARD RUN
+          </span>
+        </div>
+
+        <p className="death-card__context" id="death-taunt-context">
+          YOU GOT CAUGHT
         </p>
-        <div className="death-taunt-meta">
-          <span id="death-taunt-lives">LIVES REMAINING: 2</span>
-          <span id="death-taunt-level">LEVEL 01</span>
+
+        <h2 className="death-card__taunt" id="death-taunt-message">
+          Try harder, gang.
+        </h2>
+
+        <div className="death-card__stats" id="death-taunt-stats">
+          <div className="death-stat">
+            <span id="death-taunt-stat-1-label">LIVES</span>
+            <strong id="death-taunt-stat-1-value">2</strong>
+          </div>
+          <div className="death-stat">
+            <span id="death-taunt-stat-2-label">LEVEL</span>
+            <strong id="death-taunt-stat-2-value">01 / 100</strong>
+          </div>
+          <div className="death-stat">
+            <span id="death-taunt-stat-3-label">DEATHS HERE</span>
+            <strong id="death-taunt-stat-3-value">1</strong>
+          </div>
         </div>
-        <div className="death-taunt-countdown" id="death-taunt-countdown">
-          RESPAWNING IN 1.8s
-        </div>
+
+        <p className="death-card__hint" id="death-taunt-hint">
+          PRESS CONTINUE TO RESPAWN
+        </p>
+
         <button
           type="button"
-          className="neo-button neo-button--primary death-taunt-skip"
+          className="death-card__continue"
           id="btn-death-skip"
         >
-          Continue
+          RESPAWN
         </button>
       </div>
     </div>
