@@ -16,6 +16,8 @@ import GameOver from "@/components/GameOver";
 import VictoryScreen from "@/components/VictoryScreen";
 import Notifications from "@/components/Notifications";
 import TouchControls from "@/components/TouchControls";
+import MobileJoystick from "@/components/MobileJoystick";
+import DeathTauntOverlay from "@/components/DeathTauntOverlay";
 
 export default function NeonHeistApp() {
   const [phase, setPhase] = useState("intro");
@@ -258,7 +260,29 @@ export default function NeonHeistApp() {
               <LevelComplete active={appScreen === "level-complete"} />
               <GameOver active={appScreen === "game-over"} />
               <VictoryScreen active={appScreen === "victory"} />
-              <TouchControls />
+              <DeathTauntOverlay />
+              <div className="assist-offer neo-card" id="assist-offer" aria-hidden="true">
+                <p className="assist-offer__title">TACTICAL ASSIST AVAILABLE</p>
+                <div className="assist-offer__actions">
+                  <button type="button" className="neo-button neo-button--lime" id="btn-assist-medkit">
+                    Extra Medkit
+                  </button>
+                  <button type="button" className="neo-button neo-button--cyan" id="btn-assist-alarm">
+                    Slower Alarm
+                  </button>
+                  <button type="button" className="neo-button neo-button--pink" id="btn-assist-cloak">
+                    Cloak Charge
+                  </button>
+                </div>
+              </div>
+              <MobileJoystick
+                gameRef={gameRef}
+                enabled={appScreen === "playing" && gameplayPhase === "gameplay-active"}
+              />
+              <TouchControls
+                gameRef={gameRef}
+                enabled={appScreen === "playing" || appScreen === "hacking"}
+              />
             </div>
           </div>
         </div>

@@ -71,6 +71,22 @@ export default function MainMenu({ entering, active }) {
             <button
               type="button"
               className="neo-button neo-button--orange"
+              id="btn-rage-mode"
+              aria-label="Toggle Rage Mode"
+            >
+              Rage Mode: OFF
+            </button>
+            <button
+              type="button"
+              className="neo-button neo-button--pink"
+              id="btn-streamer-safe"
+              aria-label="Toggle streamer-safe taunts"
+            >
+              Streamer-Safe: ON
+            </button>
+            <button
+              type="button"
+              className="neo-button neo-button--orange"
               id="btn-new-game"
               aria-label="New Game"
             >

@@ -16,7 +16,7 @@ export default function GameOver({ active }) {
         <h2 className="panel-heading" id="go-heading">
           MISSION FAILED
         </h2>
-        <p className="fail-msg">
+        <p className="fail-msg" id="go-checkpoint-msg">
           Security locked the sector. Try a quieter approach.
         </p>
         <div className="stat-chips">

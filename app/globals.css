@@ -2953,31 +2953,32 @@ body.is-menu-revealing .top-nav.is-entering {
   .neon-app.is-playing #hud .mobile-hud__status,
   .neon-app.is-playing #hud .mobile-player-status,
   .neon-app.is-playing #hud .hud-bl {
-    left: calc(env(safe-area-inset-left) + 8px);
+    left: max(10px, env(safe-area-inset-left));
     right: auto;
-    bottom: calc(env(safe-area-inset-bottom) + 118px);
+    bottom: max(12px, env(safe-area-inset-bottom));
     top: auto;
     transform: none;
-    max-width: 118px;
+    max-width: 100px;
   }
 
   .neon-app.is-playing #hud .mobile-hud__sprint,
   .neon-app.is-playing #hud .mobile-sprint-status,
   .neon-app.is-playing #hud .hud-br {
-    right: calc(env(safe-area-inset-right) + 8px);
+    right: max(10px, env(safe-area-inset-right));
     left: auto;
-    bottom: calc(env(safe-area-inset-bottom) + 142px);
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 174px);
     top: auto;
     transform: none;
-    min-width: 92px;
-    max-width: 118px;
+    width: 88px;
+    min-width: 88px;
+    max-width: 88px;
   }
 
   .neon-app.is-playing #hud .mobile-interact-prompt,
   .neon-app.is-playing #hud .hud-bc {
     left: auto;
-    right: calc(env(safe-area-inset-right) + 8px);
-    bottom: calc(env(safe-area-inset-bottom) + 210px);
+    right: max(10px, env(safe-area-inset-right));
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 210px);
     top: auto;
     transform: none;
     width: auto;
@@ -3059,10 +3060,161 @@ body.is-menu-revealing .top-nav.is-entering {
   .neon-app.is-playing #touch-controls .mobile-action-controls,
   .neon-app.is-playing #touch-controls .touch-actions {
     position: absolute;
-    right: calc(env(safe-area-inset-right) + 8px);
-    bottom: calc(env(safe-area-inset-bottom) + 8px);
-    gap: 8px;
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 9px;
+    pointer-events: none;
+  }
+
+  .neon-app.is-playing #touch-controls .mobile-action-controls button,
+  .neon-app.is-playing #touch-controls .touch-actions .touch-btn {
     pointer-events: auto;
+    flex: 0 0 auto;
+    min-width: 58px;
+    min-height: 48px;
+    width: 66px;
+    height: 50px;
+  }
+
+  .neon-app.is-playing .mobile-movement-zone {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    touch-action: none;
+    pointer-events: auto;
+  }
+
+  .mobile-joystick-visual {
+    position: fixed;
+    z-index: 25;
+    width: 96px;
+    height: 96px;
+    pointer-events: none;
+    transition: opacity 100ms ease;
+  }
+
+  .mobile-joystick-visual__ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid var(--ink);
+    background: rgba(247, 243, 234, 0.35);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .mobile-joystick-visual__knob {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    border-radius: 50%;
+    border: 3px solid var(--ink);
+    background: rgba(247, 243, 234, 0.82);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .death-taunt-screen {
+    z-index: 60;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .death-taunt-screen.active {
+    display: flex;
+  }
+
+  .death-taunt-card {
+    max-width: min(92vw, 420px);
+    padding: 1rem 1.1rem;
+    text-align: center;
+    animation: deathTauntShake 420ms var(--ease-pop);
+  }
+
+  .death-taunt-card[data-cause="GUARD"] { background: var(--pink-light); }
+  .death-taunt-card[data-cause="CAMERA"] { background: var(--orange); }
+  .death-taunt-card[data-cause="LASER"] { background: #ffd0ce; }
+  .death-taunt-card[data-cause="BULLET"] { background: var(--cyan); }
+  .death-taunt-card[data-cause="TIMEOUT"] { background: var(--yellow); }
+  .death-taunt-card[data-cause="LOCKDOWN"] { background: var(--red); }
+
+  .death-taunt-title {
+    font-size: clamp(1.2rem, 5vw, 1.6rem);
+    margin: 0.35rem 0;
+  }
+
+  .death-taunt-message {
+    font-size: clamp(0.95rem, 4vw, 1.15rem);
+    font-weight: 800;
+    margin: 0.5rem 0 0.75rem;
+  }
+
+  .death-taunt-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    opacity: 0.85;
+    margin-bottom: 0.5rem;
+  }
+
+  .death-taunt-countdown {
+    font-size: 0.78rem;
+    font-weight: 900;
+    margin-bottom: 0.65rem;
+  }
+
+  .death-taunt-skip {
+    width: 100%;
+  }
+
+  @keyframes deathTauntShake {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-4px, 2px); }
+    40% { transform: translate(4px, -2px); }
+    60% { transform: translate(-3px, 1px); }
+    80% { transform: translate(2px, -1px); }
+  }
+
+  .assist-offer {
+    position: absolute;
+    left: 50%;
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 12px);
+    transform: translateX(-50%);
+    z-index: 55;
+    width: min(92vw, 360px);
+    padding: 0.75rem;
+    display: none;
+    pointer-events: auto;
+  }
+
+  .assist-offer.active {
+    display: block;
+  }
+
+  .assist-offer__title {
+    font-size: 0.78rem;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .assist-offer__actions {
+    display: grid;
+    gap: 6px;
+  }
+
+  .assist-offer__actions .neo-button {
+    width: 100%;
+    min-height: 44px;
+    font-size: 0.72rem;
   }
 
   .neon-app.is-playing #touch-controls .touch-btn {
