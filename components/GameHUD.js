@@ -3,7 +3,7 @@
 export default function GameHUD() {
   return (
     <div id="hud" aria-live="polite">
-      <div className="hud-card hud-tl neo-card">
+      <div className="hud-card hud-tl mobile-hud-top neo-card">
         <div className="hud-card__label" id="hud-level">
           LEVEL 01 / 100
         </div>
@@ -13,20 +13,23 @@ export default function GameHUD() {
         <div className="hud-card__obj" id="hud-objective">
           Find the access keycard
         </div>
-        <div className="neo-progress neo-progress--sm">
+        <div className="hud-card__obj-short" id="hud-objective-short" aria-hidden="true">
+          FIND KEYCARD
+        </div>
+        <div className="neo-progress neo-progress--sm hud-desktop-only">
           <div
             className="neo-progress__fill"
             id="hud-obj-bar"
             style={{ width: "0%" }}
           />
         </div>
-        <div className="hud-card__meta" id="hud-progress">
+        <div className="hud-card__meta hud-desktop-only" id="hud-progress">
           0 / 3
         </div>
       </div>
 
       <div
-        className="hud-card hud-tc neo-card"
+        className="hud-card hud-tc mobile-hud-top neo-card"
         id="alarm-card"
         data-status="undetected"
       >
@@ -46,14 +49,14 @@ export default function GameHUD() {
         </div>
       </div>
 
-      <div className="hud-card hud-tr neo-card">
+      <div className="hud-card hud-tr mobile-hud-top neo-card">
         <div className="hud-stat">
           <span className="hud-stat__label">SCORE</span>
           <span className="hud-stat__value" id="hud-score">
             0
           </span>
         </div>
-        <div className="hud-stat">
+        <div className="hud-stat hud-best-stat">
           <span className="hud-stat__label">BEST</span>
           <span className="hud-stat__value" id="hud-best">
             0
@@ -67,7 +70,16 @@ export default function GameHUD() {
         </div>
       </div>
 
-      <div className="hud-card hud-bl neo-card">
+      <button
+        type="button"
+        className="mobile-pause-btn"
+        id="btn-mobile-pause"
+        aria-label="Pause game"
+      >
+        <span aria-hidden="true">❚❚</span>
+      </button>
+
+      <div className="hud-card hud-bl mobile-hud-bottom neo-card">
         <div className="health-row">
           <span className="hud-card__label">HP</span>
           <div
@@ -100,7 +112,7 @@ export default function GameHUD() {
         />
       </div>
 
-      <div className="hud-card hud-br neo-card">
+      <div className="hud-card hud-br mobile-hud-bottom neo-card">
         <div className="hud-card__label">SPRINT</div>
         <div
           className="neo-progress"

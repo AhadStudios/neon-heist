@@ -334,6 +334,22 @@ body {
   max-height: 100%;
   background: #1a1a1a;
   border-radius: 0;
+  touch-action: none;
+}
+
+.gameplay-canvas-container {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: transparent;
+  z-index: var(--z-canvas);
+  pointer-events: none;
+}
+
+.gameplay-canvas-container #game-canvas {
+  pointer-events: auto;
 }
 
 /* ---------- 4. Navigation ---------- */
@@ -1613,11 +1629,24 @@ body.is-menu-revealing .top-nav.is-entering {
   color: var(--ink);
 }
 
+.hud-card__obj-short {
+  display: none;
+  font-size: 0.7rem;
+  font-weight: 800;
+  margin-top: 2px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
 .hud-card__meta {
   font-size: 0.68rem;
   font-weight: 800;
   margin-top: 4px;
   opacity: 0.7;
+}
+
+.mobile-pause-btn {
+  display: none;
 }
 
 .alarm-status {
@@ -2553,6 +2582,13 @@ body.is-menu-revealing .top-nav.is-entering {
   .game-frame {
     box-shadow: 3px 3px 0 var(--ink);
   }
+
+  /* When not in mobile play mode, keep prior compact HUD offsets.
+     Fullscreen play mode overrides these via .neon-app.is-playing rules. */
+  .neon-app:not(.is-playing) .hud-bl,
+  .neon-app:not(.is-playing) .hud-br {
+    bottom: 170px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -2656,6 +2692,413 @@ body.is-menu-revealing .top-nav.is-entering {
   }
 }
 
+/* ============================================================
+   Mobile full-viewport gameplay mode
+   Scoped to phones (<768px). Desktop layout stays unchanged.
+   ============================================================ */
+
+@media (max-width: 767px) {
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body {
+    touch-action: manipulation;
+  }
+
+  .neon-app {
+    width: 100%;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .neon-app.is-playing,
+  .neon-app.is-immersive {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    margin: 0;
+    padding:
+      env(safe-area-inset-top)
+      env(safe-area-inset-right)
+      env(safe-area-inset-bottom)
+      env(safe-area-inset-left);
+    overflow: hidden;
+    background: #101010;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    overscroll-behavior: none;
+  }
+
+  .neon-app.is-playing .bg-decor,
+  .neon-app.is-playing .page-decoration,
+  .neon-app.is-immersive .bg-decor,
+  .neon-app.is-immersive .page-decoration {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition:
+      opacity 220ms ease,
+      visibility 0s linear 220ms;
+  }
+
+  .neon-app.is-playing .top-nav,
+  .neon-app.is-playing .top-navigation,
+  .neon-app.is-playing .desktop-only-chrome,
+  .neon-app.is-immersive .top-nav,
+  .neon-app.is-immersive .top-navigation,
+  .neon-app.is-immersive .desktop-only-chrome {
+    max-height: 0;
+    min-height: 0;
+    opacity: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    overflow: hidden;
+    pointer-events: none;
+    visibility: hidden;
+    transition:
+      opacity 220ms ease,
+      max-height 220ms ease,
+      visibility 0s linear 220ms;
+  }
+
+  .neon-app.is-playing .app-shell,
+  .neon-app.is-immersive .app-shell {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    gap: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .neon-app.is-playing .game-frame,
+  .neon-app.is-playing .game-shell,
+  .neon-app.is-playing .screen-container,
+  .neon-app.is-immersive .game-frame,
+  .neon-app.is-immersive .game-shell,
+  .neon-app.is-immersive .screen-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+    background: #101010;
+  }
+
+  .neon-app.is-playing .gameplay-canvas-container,
+  .neon-app.is-immersive .gameplay-canvas-container {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #101010;
+  }
+
+  .neon-app.is-playing #game-canvas {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    touch-action: none;
+    opacity: 0;
+    transition: opacity 280ms ease 80ms;
+  }
+
+  .neon-app.is-playing.gameplay-entering #game-canvas,
+  .neon-app.is-playing.gameplay-active #game-canvas,
+  .neon-app.is-immersive:not(.is-playing) #game-canvas {
+    opacity: 1;
+  }
+
+  .neon-app.gameplay-entering {
+    pointer-events: none;
+  }
+
+  .neon-app.gameplay-entering.gameplay-active,
+  .neon-app.gameplay-active {
+    pointer-events: auto;
+  }
+
+  .neon-app.is-playing #hud,
+  .neon-app.is-playing #hud.active {
+    z-index: 20;
+    opacity: 0;
+    transition: opacity 260ms ease 120ms;
+  }
+
+  .neon-app.is-playing.gameplay-entering #hud.active,
+  .neon-app.is-playing.gameplay-active #hud.active {
+    opacity: 1;
+  }
+
+  .neon-app.is-playing #hud .hud-card {
+    padding: 0.35rem 0.5rem;
+    max-width: min(42vw, 150px);
+    border-width: 2px;
+    border-radius: 12px;
+    box-shadow: 2px 2px 0 var(--ink);
+    font-size: 11px;
+    background: rgba(247, 243, 234, 0.92);
+  }
+
+  .neon-app.is-playing #hud .hud-card__label,
+  .neon-app.is-playing #hud .hud-stat__label {
+    font-size: 0.55rem;
+  }
+
+  .neon-app.is-playing #hud .hud-card__title {
+    display: none;
+  }
+
+  .neon-app.is-playing #hud .hud-card__obj,
+  .neon-app.is-playing #hud .hud-desktop-only,
+  .neon-app.is-playing #hud .hud-best-stat {
+    display: none;
+  }
+
+  .neon-app.is-playing #hud .hud-card__obj-short {
+    display: block;
+  }
+
+  .neon-app.is-playing #hud .hud-stat__value {
+    font-size: 0.85rem;
+  }
+
+  .neon-app.is-playing #hud .alarm-status {
+    font-size: 0.68rem;
+    margin: 0 0 4px;
+  }
+
+  .neon-app.is-playing #hud .hud-tl,
+  .neon-app.is-playing #hud .hud-tc,
+  .neon-app.is-playing #hud .hud-tr {
+    top: calc(env(safe-area-inset-top) + 8px);
+  }
+
+  .neon-app.is-playing #hud .hud-tl {
+    left: max(8px, env(safe-area-inset-left));
+  }
+
+  .neon-app.is-playing #hud .hud-tr {
+    right: max(56px, calc(env(safe-area-inset-right) + 52px));
+    max-width: 96px;
+  }
+
+  .neon-app.is-playing #hud .hud-tc {
+    min-width: 120px;
+    max-width: 46vw;
+    padding: 0.3rem 0.45rem;
+  }
+
+  .neon-app.is-playing #hud .hud-bl,
+  .neon-app.is-playing #hud .hud-br {
+    bottom: calc(env(safe-area-inset-bottom) + 158px);
+  }
+
+  .neon-app.is-playing #hud .hud-bl {
+    left: max(8px, env(safe-area-inset-left));
+  }
+
+  .neon-app.is-playing #hud .hud-br {
+    right: max(8px, env(safe-area-inset-right));
+    min-width: 96px;
+  }
+
+  .neon-app.is-playing #hud .hud-bc {
+    bottom: calc(env(safe-area-inset-bottom) + 168px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .neon-app.is-playing #hud .life-pip {
+    width: 14px;
+    height: 14px;
+  }
+
+  .neon-app.is-playing #hud .interact-prompt {
+    font-size: 0.65rem;
+    padding: 0.4rem 0.7rem;
+    max-width: min(70vw, 240px);
+    white-space: normal;
+    text-align: center;
+  }
+
+  .neon-app.is-playing .mobile-pause-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: calc(env(safe-area-inset-top) + 8px);
+    right: max(8px, env(safe-area-inset-right));
+    z-index: 25;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 3px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    pointer-events: auto;
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: -0.08em;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .neon-app.is-playing .mobile-pause-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  .neon-app.is-playing #touch-controls,
+  .neon-app.is-playing #touch-controls.visible {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 280ms ease 140ms,
+      transform 320ms var(--ease-pop) 100ms;
+  }
+
+  .neon-app.is-playing.gameplay-entering #touch-controls.visible,
+  .neon-app.is-playing.gameplay-active #touch-controls.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .neon-app.is-playing #touch-controls .touch-pad {
+    left: max(10px, env(safe-area-inset-left));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: 152px;
+    height: 152px;
+  }
+
+  .neon-app.is-playing #touch-controls .touch-actions {
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+
+  .neon-app.is-playing #touch-controls .touch-btn {
+    width: 54px;
+    height: 54px;
+    opacity: 0.82;
+    background: rgba(247, 243, 234, 0.9);
+    border-width: 3px;
+    box-shadow: 3px 3px 0 var(--ink);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+
+  .neon-app.is-playing #touch-controls .touch-actions .touch-btn {
+    width: 68px;
+    height: 52px;
+  }
+
+  .neon-app.is-playing #touch-controls .touch-btn--lime {
+    background: rgba(200, 242, 124, 0.9);
+  }
+
+  .neon-app.is-playing #touch-controls .touch-btn--cyan {
+    background: rgba(97, 201, 232, 0.9);
+  }
+
+  .neon-app.is-playing #touch-controls .touch-btn--orange {
+    background: rgba(255, 191, 105, 0.9);
+  }
+
+  .neon-app.is-playing #touch-controls .touch-btn:active,
+  .neon-app.is-playing #touch-controls .touch-btn.active {
+    opacity: 1;
+  }
+
+  .neon-app.is-playing #level-intro {
+    z-index: 35;
+  }
+}
+
+@media (max-width: 767px) and (orientation: landscape) {
+  .neon-app.is-playing #hud .hud-card {
+    padding: 0.25rem 0.4rem;
+    max-width: 120px;
+  }
+
+  .neon-app.is-playing #hud .hud-tl,
+  .neon-app.is-playing #hud .hud-tc,
+  .neon-app.is-playing #hud .hud-tr {
+    top: calc(env(safe-area-inset-top) + 4px);
+  }
+
+  .neon-app.is-playing #hud .hud-bl,
+  .neon-app.is-playing #hud .hud-br {
+    bottom: calc(env(safe-area-inset-bottom) + 8px);
+  }
+
+  .neon-app.is-playing #hud .hud-bc {
+    bottom: calc(env(safe-area-inset-bottom) + 72px);
+  }
+
+  .neon-app.is-playing #touch-controls .touch-pad {
+    width: 120px;
+    height: 120px;
+    bottom: max(6px, env(safe-area-inset-bottom));
+  }
+
+  .neon-app.is-playing #touch-controls .touch-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .neon-app.is-playing #touch-controls .touch-up { left: 38px; }
+  .neon-app.is-playing #touch-controls .touch-down { left: 38px; }
+  .neon-app.is-playing #touch-controls .touch-left { top: 38px; }
+  .neon-app.is-playing #touch-controls .touch-right { top: 38px; }
+
+  .neon-app.is-playing #touch-controls .touch-actions {
+    bottom: max(6px, env(safe-area-inset-bottom));
+    gap: 6px;
+  }
+
+  .neon-app.is-playing #touch-controls .touch-actions .touch-btn {
+    width: 58px;
+    height: 42px;
+    font-size: 0.62rem;
+  }
+
+  .neon-app.is-playing .mobile-pause-btn {
+    width: 40px;
+    height: 40px;
+    top: calc(env(safe-area-inset-top) + 4px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -2663,6 +3106,13 @@ body.is-menu-revealing .top-nav.is-entering {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .neon-app.is-playing #game-canvas,
+  .neon-app.is-playing #hud,
+  .neon-app.is-playing #touch-controls {
+    transition: none !important;
+    transform: none !important;
   }
 }
 

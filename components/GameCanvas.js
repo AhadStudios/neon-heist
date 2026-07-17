@@ -58,6 +58,7 @@ export default function GameCanvas({ onReady, onError, gameOptions }) {
       width={960}
       height={640}
       aria-label="Neon Heist playfield"
+      style={{ touchAction: "none" }}
     />
   );
 }

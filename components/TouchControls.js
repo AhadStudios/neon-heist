@@ -2,7 +2,7 @@
 
 export default function TouchControls() {
   return (
-    <div id="touch-controls" aria-hidden="true">
+    <div id="touch-controls" className="touch-controls" aria-hidden="true">
       <div className="touch-pad">
         <button
           type="button"

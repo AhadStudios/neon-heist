@@ -22,9 +22,17 @@ export default function NeonHeistApp() {
   const [appScreen, setAppScreen] = useState("main-menu");
   const [menuEntering, setMenuEntering] = useState(false);
   const [navEntering, setNavEntering] = useState(false);
+  const [gameplayPhase, setGameplayPhase] = useState("");
   const [initError, setInitError] = useState(null);
   const gameRef = useRef(null);
   const introDoneRef = useRef(false);
+  const enterTimerRef = useRef(null);
+
+  const isPlaying = appScreen === "playing";
+  const isImmersive =
+    appScreen === "playing" ||
+    appScreen === "paused" ||
+    appScreen === "hacking";
 
   const handleIntroComplete = useCallback(() => {
     if (introDoneRef.current) return;
@@ -64,6 +72,50 @@ export default function NeonHeistApp() {
     };
   }, [menuEntering]);
 
+  useEffect(() => {
+    if (enterTimerRef.current) {
+      clearTimeout(enterTimerRef.current);
+      enterTimerRef.current = null;
+    }
+
+    let rafId = 0;
+
+    if (isPlaying) {
+      setGameplayPhase("");
+      rafId = requestAnimationFrame(function () {
+        setGameplayPhase("gameplay-entering");
+        enterTimerRef.current = setTimeout(function () {
+          setGameplayPhase("gameplay-active");
+          enterTimerRef.current = null;
+        }, 450);
+      });
+      if (gameRef.current && typeof gameRef.current.resize === "function") {
+        requestAnimationFrame(function () {
+          if (gameRef.current && typeof gameRef.current.resize === "function") {
+            gameRef.current.resize();
+          }
+        });
+      }
+    } else {
+      setGameplayPhase(isImmersive ? "gameplay-active" : "");
+      if (gameRef.current && typeof gameRef.current.resize === "function") {
+        requestAnimationFrame(function () {
+          if (gameRef.current && typeof gameRef.current.resize === "function") {
+            gameRef.current.resize();
+          }
+        });
+      }
+    }
+
+    return function cleanup() {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (enterTimerRef.current) {
+        clearTimeout(enterTimerRef.current);
+        enterTimerRef.current = null;
+      }
+    };
+  }, [isPlaying, isImmersive]);
+
   const handleScreenChange = useCallback((name) => {
     if (!name) {
       setAppScreen("playing");
@@ -89,6 +141,11 @@ export default function NeonHeistApp() {
       if (game.ui) {
         game.ui.onScreenChange = handleScreenChange;
         game.ui.refreshScreenRefs();
+      }
+      if (typeof game.resize === "function") {
+        requestAnimationFrame(function () {
+          game.resize();
+        });
       }
     },
     [handleScreenChange]
@@ -122,11 +179,18 @@ export default function NeonHeistApp() {
       {phase === "app" && (
         <div
           id="game-root"
+          className={
+            "neon-app" +
+            (isPlaying ? " is-playing" : "") +
+            (isImmersive ? " is-immersive" : "") +
+            (gameplayPhase ? " " + gameplayPhase : "")
+          }
           role="application"
           aria-label="Neon Heist game"
           data-app-screen={appScreen}
+          data-game-state={appScreen}
         >
-          <div className="bg-decor" aria-hidden="true">
+          <div className="bg-decor page-decoration" aria-hidden="true">
             <span className="deco star s1" />
             <span className="deco star s2" />
             <span className="deco star s3" />
@@ -143,12 +207,14 @@ export default function NeonHeistApp() {
           <div className="app-shell">
             <TopNavigation entering={navEntering} />
 
-            <div className="game-frame neo-card" id="game-frame">
-              <GameCanvas
-                onReady={handleGameReady}
-                onError={setInitError}
-                gameOptions={{ onScreenChange: handleScreenChange }}
-              />
+            <div className="game-frame game-shell screen-container neo-card" id="game-frame">
+              <div className="gameplay-canvas-container" id="gameplay-canvas-container">
+                <GameCanvas
+                  onReady={handleGameReady}
+                  onError={setInitError}
+                  gameOptions={{ onScreenChange: handleScreenChange }}
+                />
+              </div>
 
               <div
                 className="fx-overlay damage-flash"

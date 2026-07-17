@@ -3,7 +3,10 @@
 export default function TopNavigation({ entering }) {
   return (
     <header
-      className={"top-nav neo-card" + (entering ? " is-entering" : "")}
+      className={
+        "top-nav top-navigation desktop-only-chrome neo-card" +
+        (entering ? " is-entering" : "")
+      }
       id="top-nav"
     >
       <div className="top-nav__brand nav-brand">
