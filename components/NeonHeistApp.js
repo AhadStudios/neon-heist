@@ -208,7 +208,10 @@ export default function NeonHeistApp() {
             <TopNavigation entering={navEntering} />
 
             <div className="game-frame game-shell screen-container neo-card" id="game-frame">
-              <div className="gameplay-canvas-container" id="gameplay-canvas-container">
+              <div
+                className="gameplay-canvas-container mobile-game-canvas-container"
+                id="gameplay-canvas-container"
+              >
                 <GameCanvas
                   onReady={handleGameReady}
                   onError={setInitError}

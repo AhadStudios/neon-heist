@@ -2722,7 +2722,7 @@ body.is-menu-revealing .top-nav.is-entering {
   .neon-app.is-immersive {
     position: fixed;
     inset: 0;
-    width: 100%;
+    width: 100vw;
     height: 100dvh;
     max-width: none;
     margin: 0;
@@ -2806,19 +2806,29 @@ body.is-menu-revealing .top-nav.is-entering {
   }
 
   .neon-app.is-playing .gameplay-canvas-container,
-  .neon-app.is-immersive .gameplay-canvas-container {
+  .neon-app.is-playing .mobile-game-canvas-container,
+  .neon-app.is-immersive .gameplay-canvas-container,
+  .neon-app.is-immersive .mobile-game-canvas-container {
     position: absolute;
     inset: 0;
-    display: grid;
-    place-items: center;
+    width: 100%;
+    height: 100%;
+    display: block;
     overflow: hidden;
     background: #101010;
   }
 
-  .neon-app.is-playing #game-canvas {
+  .neon-app.is-playing .gameplay-canvas-container canvas,
+  .neon-app.is-playing .mobile-game-canvas-container canvas,
+  .neon-app.is-playing #game-canvas,
+  .neon-app.is-immersive #game-canvas {
     display: block;
-    max-width: 100%;
-    max-height: 100%;
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
     touch-action: none;
     opacity: 0;
     transition: opacity 280ms ease 80ms;
@@ -2840,8 +2850,12 @@ body.is-menu-revealing .top-nav.is-entering {
   }
 
   .neon-app.is-playing #hud,
-  .neon-app.is-playing #hud.active {
-    z-index: 20;
+  .neon-app.is-playing #hud.active,
+  .neon-app.is-playing .mobile-hud {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    pointer-events: none;
     opacity: 0;
     transition: opacity 260ms ease 120ms;
   }
@@ -2852,24 +2866,26 @@ body.is-menu-revealing .top-nav.is-entering {
   }
 
   .neon-app.is-playing #hud .hud-card {
-    padding: 0.35rem 0.5rem;
-    max-width: min(42vw, 150px);
+    position: absolute;
+    padding: 0.32rem 0.45rem;
+    max-width: 110px;
     border-width: 2px;
-    border-radius: 12px;
+    border-radius: 10px;
     box-shadow: 2px 2px 0 var(--ink);
-    font-size: 11px;
+    font-size: 10px;
     background: rgba(247, 243, 234, 0.92);
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: normal;
   }
 
   .neon-app.is-playing #hud .hud-card__label,
   .neon-app.is-playing #hud .hud-stat__label {
-    font-size: 0.55rem;
+    font-size: 0.52rem;
+    letter-spacing: 0;
   }
 
-  .neon-app.is-playing #hud .hud-card__title {
-    display: none;
-  }
-
+  .neon-app.is-playing #hud .hud-card__title,
   .neon-app.is-playing #hud .hud-card__obj,
   .neon-app.is-playing #hud .hud-desktop-only,
   .neon-app.is-playing #hud .hud-best-stat {
@@ -2878,69 +2894,107 @@ body.is-menu-revealing .top-nav.is-entering {
 
   .neon-app.is-playing #hud .hud-card__obj-short {
     display: block;
+    font-size: 0.62rem;
+    font-weight: 800;
+    line-height: 1.15;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .neon-app.is-playing #hud .hud-stat {
+    margin-bottom: 2px;
   }
 
   .neon-app.is-playing #hud .hud-stat__value {
-    font-size: 0.85rem;
+    font-size: 0.78rem;
+    line-height: 1.1;
   }
 
   .neon-app.is-playing #hud .alarm-status {
-    font-size: 0.68rem;
-    margin: 0 0 4px;
+    font-size: 0.62rem;
+    margin: 0 0 3px;
+    line-height: 1.1;
+    white-space: nowrap;
   }
 
-  .neon-app.is-playing #hud .hud-tl,
-  .neon-app.is-playing #hud .hud-tc,
+  .neon-app.is-playing #hud .mobile-hud__objective,
+  .neon-app.is-playing #hud .hud-tl {
+    top: calc(env(safe-area-inset-top) + 8px);
+    left: calc(env(safe-area-inset-left) + 8px);
+    right: auto;
+    bottom: auto;
+    transform: none;
+  }
+
+  .neon-app.is-playing #hud .mobile-hud__security,
+  .neon-app.is-playing #hud .hud-tc {
+    top: calc(env(safe-area-inset-top) + 8px);
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translateX(-50%);
+    min-width: 108px;
+    max-width: 38vw;
+    text-align: center;
+    padding: 0.28rem 0.4rem;
+  }
+
+  .neon-app.is-playing #hud .mobile-hud__score,
   .neon-app.is-playing #hud .hud-tr {
     top: calc(env(safe-area-inset-top) + 8px);
+    right: calc(env(safe-area-inset-right) + 52px);
+    left: auto;
+    bottom: auto;
+    transform: none;
+    max-width: 88px;
+    text-align: right;
   }
 
-  .neon-app.is-playing #hud .hud-tl {
-    left: max(8px, env(safe-area-inset-left));
-  }
-
-  .neon-app.is-playing #hud .hud-tr {
-    right: max(56px, calc(env(safe-area-inset-right) + 52px));
-    max-width: 96px;
-  }
-
-  .neon-app.is-playing #hud .hud-tc {
-    min-width: 120px;
-    max-width: 46vw;
-    padding: 0.3rem 0.45rem;
-  }
-
-  .neon-app.is-playing #hud .hud-bl,
-  .neon-app.is-playing #hud .hud-br {
-    bottom: calc(env(safe-area-inset-bottom) + 158px);
-  }
-
+  .neon-app.is-playing #hud .mobile-hud__status,
+  .neon-app.is-playing #hud .mobile-player-status,
   .neon-app.is-playing #hud .hud-bl {
-    left: max(8px, env(safe-area-inset-left));
+    left: calc(env(safe-area-inset-left) + 8px);
+    right: auto;
+    bottom: calc(env(safe-area-inset-bottom) + 118px);
+    top: auto;
+    transform: none;
+    max-width: 118px;
   }
 
+  .neon-app.is-playing #hud .mobile-hud__sprint,
+  .neon-app.is-playing #hud .mobile-sprint-status,
   .neon-app.is-playing #hud .hud-br {
-    right: max(8px, env(safe-area-inset-right));
-    min-width: 96px;
+    right: calc(env(safe-area-inset-right) + 8px);
+    left: auto;
+    bottom: calc(env(safe-area-inset-bottom) + 142px);
+    top: auto;
+    transform: none;
+    min-width: 92px;
+    max-width: 118px;
   }
 
+  .neon-app.is-playing #hud .mobile-interact-prompt,
   .neon-app.is-playing #hud .hud-bc {
-    bottom: calc(env(safe-area-inset-bottom) + 168px);
-    left: 50%;
-    transform: translateX(-50%);
+    left: auto;
+    right: calc(env(safe-area-inset-right) + 8px);
+    bottom: calc(env(safe-area-inset-bottom) + 210px);
+    top: auto;
+    transform: none;
+    width: auto;
+    max-width: 46vw;
   }
 
   .neon-app.is-playing #hud .life-pip {
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
   }
 
   .neon-app.is-playing #hud .interact-prompt {
-    font-size: 0.65rem;
-    padding: 0.4rem 0.7rem;
-    max-width: min(70vw, 240px);
+    font-size: 0.62rem;
+    padding: 0.38rem 0.62rem;
     white-space: normal;
     text-align: center;
+    line-height: 1.15;
   }
 
   .neon-app.is-playing .mobile-pause-btn {
@@ -2949,17 +3003,17 @@ body.is-menu-revealing .top-nav.is-entering {
     justify-content: center;
     position: absolute;
     top: calc(env(safe-area-inset-top) + 8px);
-    right: max(8px, env(safe-area-inset-right));
-    z-index: 25;
-    width: 44px;
-    height: 44px;
+    right: calc(env(safe-area-inset-right) + 8px);
+    z-index: 35;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    border: 3px solid var(--ink);
+    border: 2px solid var(--ink);
     background: var(--paper);
     color: var(--ink);
-    box-shadow: 3px 3px 0 var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
     pointer-events: auto;
-    font-size: 0.7rem;
+    font-size: 0.65rem;
     font-weight: 900;
     letter-spacing: -0.08em;
     touch-action: manipulation;
@@ -2977,7 +3031,7 @@ body.is-menu-revealing .top-nav.is-entering {
     display: block;
     position: absolute;
     inset: 0;
-    z-index: 30;
+    z-index: 40;
     pointer-events: none;
     opacity: 0;
     transform: translateY(18px);
@@ -2992,22 +3046,28 @@ body.is-menu-revealing .top-nav.is-entering {
     transform: translateY(0);
   }
 
+  .neon-app.is-playing #touch-controls .mobile-movement-controls,
   .neon-app.is-playing #touch-controls .touch-pad {
-    left: max(10px, env(safe-area-inset-left));
-    bottom: max(12px, env(safe-area-inset-bottom));
-    width: 152px;
-    height: 152px;
+    position: absolute;
+    left: calc(env(safe-area-inset-left) + 8px);
+    bottom: calc(env(safe-area-inset-bottom) + 8px);
+    width: 148px;
+    height: 148px;
+    pointer-events: auto;
   }
 
+  .neon-app.is-playing #touch-controls .mobile-action-controls,
   .neon-app.is-playing #touch-controls .touch-actions {
-    right: max(10px, env(safe-area-inset-right));
-    bottom: max(12px, env(safe-area-inset-bottom));
+    position: absolute;
+    right: calc(env(safe-area-inset-right) + 8px);
+    bottom: calc(env(safe-area-inset-bottom) + 8px);
     gap: 8px;
+    pointer-events: auto;
   }
 
   .neon-app.is-playing #touch-controls .touch-btn {
-    width: 54px;
-    height: 54px;
+    width: 52px;
+    height: 52px;
     opacity: 0.82;
     background: rgba(247, 243, 234, 0.9);
     border-width: 3px;
@@ -3018,9 +3078,15 @@ body.is-menu-revealing .top-nav.is-entering {
   }
 
   .neon-app.is-playing #touch-controls .touch-actions .touch-btn {
-    width: 68px;
-    height: 52px;
+    width: 66px;
+    height: 50px;
+    min-height: 48px;
   }
+
+  .neon-app.is-playing #touch-controls .touch-up { left: 48px; }
+  .neon-app.is-playing #touch-controls .touch-down { left: 48px; }
+  .neon-app.is-playing #touch-controls .touch-left { top: 48px; }
+  .neon-app.is-playing #touch-controls .touch-right { top: 48px; }
 
   .neon-app.is-playing #touch-controls .touch-btn--lime {
     background: rgba(200, 242, 124, 0.9);
@@ -3040,35 +3106,45 @@ body.is-menu-revealing .top-nav.is-entering {
   }
 
   .neon-app.is-playing #level-intro {
-    z-index: 35;
+    z-index: 45;
   }
 }
 
-@media (max-width: 767px) and (orientation: landscape) {
+@media (max-width: 950px) and (orientation: landscape) {
+  .neon-app.is-playing,
+  .neon-app.is-immersive {
+    width: 100vw;
+    height: 100dvh;
+  }
+
   .neon-app.is-playing #hud .hud-card {
-    padding: 0.25rem 0.4rem;
-    max-width: 120px;
+    padding: 0.22rem 0.35rem;
+    max-width: 100px;
   }
 
-  .neon-app.is-playing #hud .hud-tl,
-  .neon-app.is-playing #hud .hud-tc,
-  .neon-app.is-playing #hud .hud-tr {
-    top: calc(env(safe-area-inset-top) + 4px);
+  .neon-app.is-playing #hud .mobile-hud__status,
+  .neon-app.is-playing #hud .hud-bl {
+    bottom: calc(env(safe-area-inset-bottom) + 96px);
+    max-width: 104px;
   }
 
-  .neon-app.is-playing #hud .hud-bl,
+  .neon-app.is-playing #hud .mobile-hud__sprint,
   .neon-app.is-playing #hud .hud-br {
-    bottom: calc(env(safe-area-inset-bottom) + 8px);
+    bottom: calc(env(safe-area-inset-bottom) + 108px);
+    min-width: 84px;
   }
 
+  .neon-app.is-playing #hud .mobile-interact-prompt,
   .neon-app.is-playing #hud .hud-bc {
-    bottom: calc(env(safe-area-inset-bottom) + 72px);
+    bottom: calc(env(safe-area-inset-bottom) + 156px);
+    max-width: 38vw;
   }
 
+  .neon-app.is-playing #touch-controls .mobile-movement-controls,
   .neon-app.is-playing #touch-controls .touch-pad {
-    width: 120px;
-    height: 120px;
-    bottom: max(6px, env(safe-area-inset-bottom));
+    width: 118px;
+    height: 118px;
+    bottom: calc(env(safe-area-inset-bottom) + 6px);
   }
 
   .neon-app.is-playing #touch-controls .touch-btn {
@@ -3076,26 +3152,28 @@ body.is-menu-revealing .top-nav.is-entering {
     height: 44px;
   }
 
-  .neon-app.is-playing #touch-controls .touch-up { left: 38px; }
-  .neon-app.is-playing #touch-controls .touch-down { left: 38px; }
-  .neon-app.is-playing #touch-controls .touch-left { top: 38px; }
-  .neon-app.is-playing #touch-controls .touch-right { top: 38px; }
-
-  .neon-app.is-playing #touch-controls .touch-actions {
-    bottom: max(6px, env(safe-area-inset-bottom));
-    gap: 6px;
-  }
+  .neon-app.is-playing #touch-controls .touch-up { left: 37px; }
+  .neon-app.is-playing #touch-controls .touch-down { left: 37px; }
+  .neon-app.is-playing #touch-controls .touch-left { top: 37px; }
+  .neon-app.is-playing #touch-controls .touch-right { top: 37px; }
 
   .neon-app.is-playing #touch-controls .touch-actions .touch-btn {
     width: 58px;
     height: 42px;
-    font-size: 0.62rem;
+    font-size: 0.6rem;
   }
 
   .neon-app.is-playing .mobile-pause-btn {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     top: calc(env(safe-area-inset-top) + 4px);
+  }
+}
+
+@media (max-width: 767px) and (orientation: landscape) {
+  .neon-app.is-playing #hud .hud-card {
+    padding: 0.25rem 0.4rem;
+    max-width: 100px;
   }
 }
 

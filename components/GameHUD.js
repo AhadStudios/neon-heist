@@ -2,8 +2,8 @@
 
 export default function GameHUD() {
   return (
-    <div id="hud" aria-live="polite">
-      <div className="hud-card hud-tl mobile-hud-top neo-card">
+    <div id="hud" className="mobile-hud" aria-live="polite">
+      <div className="hud-card hud-tl mobile-hud__objective mobile-hud-top neo-card">
         <div className="hud-card__label" id="hud-level">
           LEVEL 01 / 100
         </div>
@@ -29,7 +29,7 @@ export default function GameHUD() {
       </div>
 
       <div
-        className="hud-card hud-tc mobile-hud-top neo-card"
+        className="hud-card hud-tc mobile-hud__security mobile-hud-top neo-card"
         id="alarm-card"
         data-status="undetected"
       >
@@ -49,7 +49,7 @@ export default function GameHUD() {
         </div>
       </div>
 
-      <div className="hud-card hud-tr mobile-hud-top neo-card">
+      <div className="hud-card hud-tr mobile-hud__score mobile-hud-top neo-card">
         <div className="hud-stat">
           <span className="hud-stat__label">SCORE</span>
           <span className="hud-stat__value" id="hud-score">
@@ -79,7 +79,7 @@ export default function GameHUD() {
         <span aria-hidden="true">❚❚</span>
       </button>
 
-      <div className="hud-card hud-bl mobile-hud-bottom neo-card">
+      <div className="hud-card hud-bl mobile-hud__status mobile-player-status mobile-hud-bottom neo-card">
         <div className="health-row">
           <span className="hud-card__label">HP</span>
           <div
@@ -104,7 +104,7 @@ export default function GameHUD() {
         <div className="powerup-timer" id="powerup-timer" />
       </div>
 
-      <div className="hud-bc">
+      <div className="hud-bc mobile-interact-prompt">
         <div
           className="interact-prompt neo-card"
           id="interact-prompt"
@@ -112,7 +112,7 @@ export default function GameHUD() {
         />
       </div>
 
-      <div className="hud-card hud-br mobile-hud-bottom neo-card">
+      <div className="hud-card hud-br mobile-hud__sprint mobile-sprint-status mobile-hud-bottom neo-card">
         <div className="hud-card__label">SPRINT</div>
         <div
           className="neo-progress"

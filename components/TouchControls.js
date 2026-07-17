@@ -3,7 +3,7 @@
 export default function TouchControls() {
   return (
     <div id="touch-controls" className="touch-controls" aria-hidden="true">
-      <div className="touch-pad">
+      <div className="touch-pad mobile-movement-controls">
         <button
           type="button"
           className="touch-btn touch-up"
@@ -37,7 +37,7 @@ export default function TouchControls() {
           ▶
         </button>
       </div>
-      <div className="touch-actions">
+      <div className="touch-actions mobile-action-controls">
         <button
           type="button"
           className="touch-btn touch-btn--lime"
