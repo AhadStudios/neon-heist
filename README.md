@@ -4,7 +4,7 @@
 
 **STEAL. HACK. ESCAPE.**
 
-A neo-brutalist stealth game by AhadStudios — now running on Next.js.
+A neo-brutalist stealth game by AhadStudios now running on Next.js.
 
 
 ## Description
